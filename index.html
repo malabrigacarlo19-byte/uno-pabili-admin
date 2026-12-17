@@ -4,471 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#b71c1c" />
-  <title>UNO Pabili - Rider Portal</title>
-  <link rel="manifest" href="manifest.json" />
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    }
-
-    body {
-      background-color: #f3f4f6;
-      color: #1f2937;
-      padding: 12px;
-      padding-bottom: 40px;
-    }
-
-    /* Header matching Customer Portal */
-    .header-card {
-      background: linear-gradient(135deg, #c62828 0%, #8e0000 100%);
-      color: #ffffff;
-      padding: 16px 18px;
-      border-radius: 16px;
-      box-shadow: 0 4px 10px rgba(183, 28, 28, 0.25);
-      margin-bottom: 12px;
-    }
-
-    .header-top {
-      display: flex;
-      align-items: baseline;
-      gap: 8px;
-    }
-
-    .brand-uno {
-      font-size: 24px;
-      font-weight: 900;
-      font-style: italic;
-      letter-spacing: 0.5px;
-    }
-
-    .brand-sub {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-      opacity: 0.95;
-    }
-
-    .portal-title {
-      font-size: 14px;
-      font-weight: 600;
-      margin-top: 4px;
-      opacity: 0.9;
-    }
-
-    /* Status & Controls Bar */
-    .controls-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .pill-btn {
-      border: 1px solid #d1d5db;
-      background: #ffffff;
-      color: #1f2937;
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .pill-rider {
-      background: #991b1b;
-      color: #ffffff;
-      border-color: #991b1b;
-    }
-
-    .status-online {
-      background: #15803d;
-      color: #ffffff;
-      border-color: #15803d;
-    }
-
-    .status-offline {
-      background: #4b5563;
-      color: #ffffff;
-      border-color: #4b5563;
-    }
-
-    /* Main Container */
-    .card {
-      background: #ffffff;
-      border: 1.5px solid #1f2937;
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 14px;
-    }
-
-    .section-label {
-      font-size: 13px;
-      font-weight: 800;
-      margin-bottom: 8px;
-      color: #111827;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .input-row {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    input[type="text"] {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid #9ca3af;
-      border-radius: 8px;
-      font-size: 14px;
-    }
-
-    /* Stats Summary */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 8px;
-    }
-
-    .stat-box {
-      background: #fef2f2;
-      border: 1px solid #fecaca;
-      border-radius: 10px;
-      padding: 10px;
-      text-align: center;
-    }
-
-    .stat-val {
-      font-size: 18px;
-      font-weight: 800;
-      color: #991b1b;
-    }
-
-    .stat-lbl {
-      font-size: 11px;
-      font-weight: 600;
-      color: #4b5563;
-      margin-top: 2px;
-    }
-
-    /* Tabs */
-    .tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .tab-btn {
-      padding: 10px;
-      border-radius: 10px;
-      border: 1.5px solid #991b1b;
-      background: #ffffff;
-      color: #991b1b;
-      font-weight: 800;
-      font-size: 13px;
-      cursor: pointer;
-    }
-
-    .tab-btn.active {
-      background: #991b1b;
-      color: #ffffff;
-    }
-
-    /* Order Cards */
-    .order-card {
-      background: #ffffff;
-      border: 1.5px solid #d1d5db;
-      border-left: 5px solid #b71c1c;
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 12px;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-    }
-
-    .order-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 8px;
-      padding-bottom: 6px;
-      border-bottom: 1px dashed #d1d5db;
-    }
-
-    .order-id {
-      font-weight: 800;
-      font-size: 13px;
-      color: #991b1b;
-    }
-
-    .badge {
-      font-size: 11px;
-      font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 6px;
-      text-transform: uppercase;
-    }
-
-    .badge-approved { background: #fef3c7; color: #92400e; }
-    .badge-accepted { background: #dbeafe; color: #1e40af; }
-    .badge-pickedup { background: #e0e7ff; color: #3730a3; }
-    .badge-delivered { background: #dcfce7; color: #166534; }
-
-    .detail-row {
-      font-size: 13px;
-      margin-bottom: 6px;
-      line-height: 1.4;
-    }
-
-    .detail-row strong {
-      color: #111827;
-    }
-
-    .items-box {
-      background: #f9fafb;
-      border: 1px solid #e5e7eb;
-      border-radius: 8px;
-      padding: 8px;
-      font-size: 13px;
-      margin: 8px 0;
-      white-space: pre-line;
-    }
-
-    .action-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .btn {
-      padding: 10px 12px;
-      border: none;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      text-align: center;
-      text-decoration: none;
-      display: inline-block;
-    }
-
-    .btn-red { background: #b71c1c; color: #ffffff; }
-    .btn-blue { background: #1d4ed8; color: #ffffff; }
-    .btn-green { background: #15803d; color: #ffffff; }
-    .btn-dark { background: #374151; color: #ffffff; }
-    .btn-full { grid-column: span 2; }
-
-    .empty-state {
-      text-align: center;
-      padding: 28px 12px;
-      color: #6b7280;
-      font-size: 13px;
-    }
-  </style>
-</head>
-<body>
-
-  <!-- Header -->
-  <div class="header-card">
-    <div class="header-top">
-      <span class="brand-uno">UNO</span>
-      <span class="brand-sub">PABILI &amp; DELIVERY SERVICES</span>
-    </div>
-    <div class="portal-title">Rider Dispatch Portal</div>
-  </div>
-
-  <!-- Top Controls -->
-  <div class="controls-bar">
-    <button id="bellBtn" class="pill-btn" onclick="toggleBell()">🔔 Bell: ON</button>
-    <button id="dutyBtn" class="pill-btn status-online" onclick="toggleDuty()">● ONLINE (Duty)</button>
-    <span class="pill-btn pill-rider">Rider</span>
-  </div>
-
-  <!-- Rider Profile & Daily Earnings -->
-  <div class="card">
-    <div class="section-label">
-      <span>Pangalan ng Rider</span>
-      <span id="savedTag" style="font-size:11px; color:#15803d;"></span>
-    </div>
-    <div class="input-row">
-      <input type="text" id="riderName" placeholder="Ilagay ang pangalan ng rider" oninput="saveRiderInfo()" />
-    </div>
-
-    <div class="stats-grid">
-      <div class="stat-box">
-        <div class="stat-val" id="completedCount">0</div>
-        <div class="stat-lbl">Completed Today</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-val" id="totalFee">₱0</div>
-        <div class="stat-lbl">Total Delivery Fee</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Tabs -->
-  <div class="tabs">
-    <button id="tabActive" class="tab-btn active" onclick="switchTab('active')">Active / Dispatch (<span id="activeCount">0</span>)</button>
-    <button id="tabDone" class="tab-btn" onclick="switchTab('done')">Completed (<span id="doneCount">0</span>)</button>
-  </div>
-
-  <!-- Orders List -->
-  <div id="ordersContainer"></div>
-
-  <!-- Audio Alert -->
-  <audio id="alertSound" preload="auto">
-    <source src="https://actions.google.com/sounds/v1/alarms/beep_short.ogg" type="audio/ogg">
-  </audio>
-
-  <script>
-    // =========================================================================
-    // PASTE YOUR FIREBASE CONFIG HERE (Kapag ikokonekta na sa live database)
-    // =========================================================================
-    // const firebaseConfig = { ... };
-
-    let bellOn = true;
-    let isOnline = true;
-    let currentTab = 'active';
-
-    // Sample Approved Dispatch Orders (Admin-approved orders only)
-    let orders = JSON.parse(localStorage.getItem('uno_rider_orders')) || [
-      {
-        id: 'UNO-1001',
-        customerName: 'Juan Dela Cruz',
-        contact: '09171234567',
-        items: 'Chicken 1kg, Pork Liempo 1kg, Sibuyas 1/4kg',
-        buyLocation: 'Calapan Public Market',
-        deliverLocation: 'Brgy. Wawa, Calapan City',
-        mapQuery: 'Wawa Calapan City Oriental Mindoro',
-        deliveryFee: 60,
-        status: 'APPROVED', // APPROVED -> ACCEPTED -> PICKED_UP -> DELIVERED
-        rider: ''
-      }
-    ];
-
-    window.onload = function() {
-      const savedName = localStorage.getItem('uno_rider_name') || '';
-      document.getElementById('riderName').value = savedName;
-      renderOrders();
-    };
-
-    function saveRiderInfo() {
-      const name = document.getElementById('riderName').value;
-      localStorage.setItem('uno_rider_name', name);
-      document.getElementById('savedTag').textContent = name ? '✓ Saved' : '';
-    }
-
-    function toggleBell() {
-      bellOn = !bellOn;
-      const btn = document.getElementById('bellBtn');
-      btn.textContent = bellOn ? '🔔 Bell: ON' : '🔕 Bell: OFF';
-      if (bellOn) playAlert();
-    }
-
-    function toggleDuty() {
-      isOnline = !isOnline;
-      const btn = document.getElementById('dutyBtn');
-      if (isOnline) {
-        btn.textContent = '● ONLINE (Duty)';
-        btn.className = 'pill-btn status-online';
-      } else {
-        btn.textContent = '○ OFFLINE';
-        btn.className = 'pill-btn status-offline';
-      }
-    }
-
-    function playAlert() {
-      if (!bellOn) return;
-      const audio = document.getElementById('alertSound');
-      if (audio) audio.play().catch(() => {});
-    }
-
-    function switchTab(tab) {
-      currentTab = tab;
-      document.getElementById('tabActive').classList.toggle('active', tab === 'active');
-      document.getElementById('tabDone').classList.toggle('active', tab === 'done');
-      renderOrders();
-    }
-
-    function updateStatus(orderId, newStatus) {
-      const riderName = document.getElementById('riderName').value.trim();
-      if (!riderName) {
-        alert('Pakilagay muna ang Pangalan ng Rider sa itaas bago tumanggap ng booking.');
-        document.getElementById('riderName').focus();
-        return;
-      }
-
-      orders = orders.map(o => {
-        if (o.id === orderId) {
-          return { ...o, status: newStatus, rider: riderName };
-        }
-        return o;
-      });
-
-      localStorage.setItem('uno_rider_orders', JSON.stringify(orders));
-      renderOrders();
-    }
-
-    function renderOrders() {
-      const container = document.getElementById('ordersContainer');
-      const activeOrders = orders.filter(o => o.status !== 'DELIVERED');
-      const doneOrders = orders.filter(o => o.status === 'DELIVERED');
-
-      document.getElementById('activeCount').textContent = activeOrders.length;
-      document.getElementById('doneCount').textContent = doneOrders.length;
-      document.getElementById('completedCount').textContent = doneOrders.length;
-
-      const totalFee = doneOrders.reduce((sum, o) => sum + (Number(o.deliveryFee) || 0), 0);
-      document.getElementById('totalFee').textContent = '₱' + totalFee;
-
-      const listToShow = currentTab === 'active' ? activeOrders : doneOrders;
-
-      if (listToShow.length === 0) {
-        container.innerHTML = `<div class="card empty-state">Walang ${currentTab === 'active' ? 'active dispatch' : 'completed'} booking sa ngayon.</div>`;
-        return;
-      }
-
-      container.innerHTML = listToShow.map(order => {
-        let badgeClass = 'badge-approved';
-        let badgeText = 'FOR DISPATCH';
-        let actionButtons = '';
-
-        if (order.status === 'APPROVED') {
-          badgeClass = 'badge-approved';
-          badgeText = 'APPROVED BY ADMIN';
-          actionButtons = `<button class="btn btn-red btn-full" onclick="updateStatus('${order.id}', 'ACCEPTED')">✓ Accept Booking</button>`;
-        } else if (order.status === 'ACCEPTED') {
-          badgeClass = 'badge-accepted';
-          badgeText = 'ON THE WAY TO STORE';
-          actionButtons = `<button class="btn btn-blue btn-full" onclick="updateStatus('${order.id}', 'PICKED_UP')">🛍️ Items Bought / Picked Up</button>`;
-        } else if (order.status === 'PICKED_UP') {
-          badgeClass = 'badge-pickedup';
-          badgeText = 'OUT FOR DELIVERY';
-          actionButtons = `<button class="btn btn-green btn-full" onclick="updateStatus('${order.id}', 'DELIVERED')">✅ Mark as Delivered</button>`;
-        } else if (order.status === 'DELIVERED') {
-          badgeClass = 'badge-delivered';
-          badgeText = 'DELIVERED';
-        }
-
-    <!DOCTYPE html>
-<html lang="tl">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#b71c1c" />
-  <title>UNO Pabili - Admin Dispatch Portal</title>
-  <link rel="manifest" href="manifest.json" />
+  <title>UNO Pabili - Admin Portal</title>
+  <link rel="manifest" href="/manifest.json" />
   <style>
     * {
       box-sizing: border-box;
@@ -484,636 +21,442 @@
       padding-bottom: 48px;
     }
 
-    /* Header matching Customer & Rider Portals */
-    .header-card {
-      background: linear-gradient(135deg, #c62828 0%, #8e0000 100%);
+    header {
+      background: linear-gradient(135deg, #b91c1c, #7f1d1d);
       color: #ffffff;
-      padding: 16px 18px;
-      border-radius: 16px;
-      box-shadow: 0 4px 10px rgba(183, 28, 28, 0.25);
-      margin-bottom: 12px;
-    }
-
-    .header-top {
-      display: flex;
-      align-items: baseline;
-      gap: 8px;
-    }
-
-    .brand-uno {
-      font-size: 24px;
-      font-weight: 900;
-      font-style: italic;
-      letter-spacing: 0.5px;
-    }
-
-    .brand-sub {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-      opacity: 0.95;
-    }
-
-    .portal-title {
-      font-size: 14px;
-      font-weight: 600;
-      margin-top: 4px;
-      opacity: 0.9;
-    }
-
-    /* Top Controls Bar */
-    .controls-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .pill-btn {
-      border: 1px solid #d1d5db;
-      background: #ffffff;
-      color: #1f2937;
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .pill-admin {
-      background: #991b1b;
-      color: #ffffff;
-      border-color: #991b1b;
-    }
-
-    /* Summary Card */
-    .card {
-      background: #ffffff;
-      border: 1.5px solid #1f2937;
-      border-radius: 14px;
-      padding: 14px;
+      padding: 16px;
+      border-radius: 12px;
       margin-bottom: 14px;
+      box-shadow: 0 4px 10px rgba(185, 28, 28, 0.25);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+
+    header p {
+      font-size: 0.8rem;
+      opacity: 0.9;
+      margin-top: 2px;
+    }
+
+    .badge-live {
+      background: #ffffff;
+      color: #b91c1c;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
     }
 
     .stats-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
     }
 
-    .stat-box {
-      background: #fef2f2;
-      border: 1px solid #fecaca;
-      border-radius: 10px;
-      padding: 10px 6px;
-      text-align: center;
-    }
-
-    .stat-val {
-      font-size: 18px;
-      font-weight: 800;
-      color: #991b1b;
-    }
-
-    .stat-lbl {
-      font-size: 11px;
-      font-weight: 600;
-      color: #4b5563;
-      margin-top: 2px;
-    }
-
-    /* Filter Tabs */
-    .tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      margin-bottom: 12px;
-    }
-
-    .tab-btn {
-      padding: 10px 6px;
-      border-radius: 10px;
-      border: 1.5px solid #991b1b;
+    .stat-card {
       background: #ffffff;
-      color: #991b1b;
-      font-weight: 800;
-      font-size: 12px;
-      cursor: pointer;
-      text-align: center;
-    }
-
-    .tab-btn.active {
-      background: #991b1b;
-      color: #ffffff;
-    }
-
-    /* Manual Test Order Form */
-    .manual-toggle {
-      width: 100%;
-      padding: 10px;
-      background: #ffffff;
-      border: 1.5px dashed #991b1b;
       border-radius: 10px;
-      color: #991b1b;
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
-      margin-bottom: 12px;
+      padding: 12px;
+      border-left: 4px solid #b91c1c;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+    }
+
+    .stat-card span {
+      font-size: 0.75rem;
+      color: #6b7280;
+      display: block;
+    }
+
+    .stat-card strong {
+      font-size: 1.25rem;
+      color: #111827;
+      margin-top: 4px;
+      display: block;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 5px rgba(0, 0, 0, 0.06);
+    }
+
+    .card h2 {
+      font-size: 1rem;
+      color: #b91c1c;
+      margin-bottom: 10px;
+      border-bottom: 1px solid #fee2e2;
+      padding-bottom: 6px;
     }
 
     .form-group {
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
-    .form-group label {
+    label {
       display: block;
-      font-size: 12px;
-      font-weight: 700;
+      font-size: 0.8rem;
+      font-weight: 600;
       margin-bottom: 4px;
+      color: #374151;
     }
 
-    input[type="text"], input[type="number"], textarea {
+    input, select, textarea {
       width: 100%;
-      padding: 9px 10px;
-      border: 1px solid #9ca3af;
+      padding: 10px;
+      border: 1px solid #d1d5db;
       border-radius: 8px;
-      font-size: 13px;
-    }
-
-    /* Order Cards */
-    .order-card {
+      font-size: 0.9rem;
       background: #ffffff;
-      border: 1.5px solid #d1d5db;
-      border-left: 5px solid #b71c1c;
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 12px;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
     }
 
-    .order-header {
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #b91c1c;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    button {
+      border: none;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: #b91c1c;
+      color: #ffffff;
+      flex: 2;
+    }
+
+    .btn-secondary {
+      background: #e5e7eb;
+      color: #374151;
+      flex: 1;
+    }
+
+    .btn-approve {
+      background: #15803d;
+      color: #ffffff;
+      padding: 7px 10px;
+      font-size: 0.78rem;
+    }
+
+    .btn-print {
+      background: #1f2937;
+      color: #ffffff;
+      padding: 7px 10px;
+      font-size: 0.78rem;
+    }
+
+    .btn-delete {
+      background: #fee2e2;
+      color: #b91c1c;
+      padding: 7px 10px;
+      font-size: 0.78rem;
+    }
+
+    .order-item {
+      border: 1px solid #e5e7eb;
+      border-left: 4px solid #b91c1c;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: #fafafa;
+    }
+
+    .order-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 8px;
-      padding-bottom: 6px;
-      border-bottom: 1px dashed #d1d5db;
+      margin-bottom: 6px;
     }
 
     .order-id {
       font-weight: 800;
-      font-size: 13px;
-      color: #991b1b;
+      font-size: 0.85rem;
+      color: #b91c1c;
     }
 
-    .badge {
-      font-size: 10px;
-      font-weight: 800;
+    .status-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
       padding: 3px 8px;
-      border-radius: 6px;
-      text-transform: uppercase;
+      border-radius: 999px;
+      background: #fef3c7;
+      color: #92400e;
     }
 
-    .badge-pending { background: #fee2e2; color: #991b1b; }
-    .badge-approved { background: #fef3c7; color: #92400e; }
-    .badge-active { background: #dbeafe; color: #1e40af; }
-    .badge-delivered { background: #dcfce7; color: #166534; }
-    .badge-rejected { background: #e5e7eb; color: #374151; }
-
-    .detail-row {
-      font-size: 13px;
-      margin-bottom: 5px;
-      line-height: 1.4;
+    .status-dispatched {
+      background: #dcfce7;
+      color: #166534;
     }
 
-    .items-box {
-      background: #f9fafb;
-      border: 1px solid #e5e7eb;
-      border-radius: 8px;
-      padding: 8px;
-      font-size: 13px;
-      margin: 8px 0;
-      white-space: pre-line;
+    .order-meta {
+      font-size: 0.84rem;
+      line-height: 1.45;
+      color: #374151;
+      margin-bottom: 8px;
     }
 
-    .fee-row {
+    .order-actions {
       display: flex;
-      align-items: center;
-      gap: 8px;
-      margin: 8px 0;
-      background: #fef2f2;
-      padding: 8px;
-      border-radius: 8px;
+      flex-wrap: wrap;
+      gap: 6px;
     }
-
-    .fee-row label {
-      font-size: 12px;
-      font-weight: 700;
-      color: #991b1b;
-      white-space: nowrap;
-    }
-
-    .fee-row input {
-      width: 90px;
-      padding: 6px 8px;
-      font-weight: 700;
-    }
-
-    .action-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .btn {
-      padding: 10px 10px;
-      border: none;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      text-align: center;
-      text-decoration: none;
-    }
-
-    .btn-green { background: #15803d; color: #ffffff; }
-    .btn-red { background: #b71c1c; color: #ffffff; }
-    .btn-dark { background: #374151; color: #ffffff; }
-    .btn-outline { background: #ffffff; color: #374151; border: 1px solid #9ca3af; }
-    .btn-full { grid-column: span 2; }
 
     .empty-state {
       text-align: center;
-      padding: 28px 12px;
       color: #6b7280;
-      font-size: 13px;
+      font-size: 0.85rem;
+      padding: 18px 8px;
     }
 
-    /* Thermal Receipt Print Styles (58mm) */
     @media print {
-      body * { visibility: hidden; }
-      #printReceiptArea, #printReceiptArea * { visibility: visible; }
-      #printReceiptArea {
+      body * {
+        visibility: hidden;
+      }
+      #receiptArea, #receiptArea * {
+        visibility: visible;
+      }
+      #receiptArea {
         position: absolute;
         left: 0;
         top: 0;
         width: 58mm;
         font-family: monospace;
-        font-size: 12px;
-        color: #000;
-        padding: 4px;
+        font-size: 11px;
+        color: #000000;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- Header -->
-  <div class="header-card">
-    <div class="header-top">
-      <span class="brand-uno">UNO</span>
-      <span class="brand-sub">PABILI &amp; DELIVERY SERVICES</span>
+  <header>
+    <div>
+      <h1>UNO PABILI ADMIN</h1>
+      <p>Dispatch &amp; Operations Control Center</p>
     </div>
-    <div class="portal-title">Admin Control &amp; Dispatch Approval</div>
+    <span class="badge-live">ADMIN LIVE</span>
+  </header>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <span>Pending Approval</span>
+      <strong id="statPending">0</strong>
+    </div>
+    <div class="stat-card">
+      <span>Dispatched Orders</span>
+      <strong id="statDispatched">0</strong>
+    </div>
+    <div class="stat-card">
+      <span>Total Delivery Fees</span>
+      <strong id="statFees">₱0.00</strong>
+    </div>
+    <div class="stat-card">
+      <span>Admin Commission (20%)</span>
+      <strong id="statRemit">₱0.00</strong>
+    </div>
   </div>
 
-  <!-- Top Controls -->
-  <div class="controls-bar">
-    <button id="bellBtn" class="pill-btn" onclick="toggleBell()">🔔 Bell: ON</button>
-    <button class="pill-btn" onclick="addSampleIncoming()">+ Test Order</button>
-    <span class="pill-btn pill-admin">Admin</span>
-  </div>
-
-  <!-- Overview Stats -->
   <div class="card">
-    <div class="stats-grid">
-      <div class="stat-box">
-        <div class="stat-val" id="statPending">0</div>
-        <div class="stat-lbl">For Approval</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-val" id="statActive">0</div>
-        <div class="stat-lbl">Dispatched</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-val" id="statSales">₱0</div>
-        <div class="stat-lbl">Delivered Fees</div>
-      </div>
+    <h2>+ Bagong Dispatch Order (Admin Approval)</h2>
+    <div class="form-group">
+      <label for="custName">Pangalan ng Customer</label>
+      <input type="text" id="custName" placeholder="Hal. Juan Dela Cruz" />
+    </div>
+    <div class="form-group">
+      <label for="custAddress">Pickup / Delivery Address</label>
+      <input type="text" id="custAddress" placeholder="Hal. Brgy. Wawa, Calapan City" />
+    </div>
+    <div class="form-group">
+      <label for="orderDetails">Listahan ng Pabili / Items</label>
+      <textarea id="orderDetails" rows="2" placeholder="Hal. 1x Sizzling Sisig, 2x Rice, 1x Coke 1.5L"></textarea>
+    </div>
+    <div class="form-group">
+      <label for="deliveryFee">Delivery Fee (₱)</label>
+      <input type="number" id="deliveryFee" placeholder="60" value="60" />
+    </div>
+    <div class="form-group">
+      <label for="assignedRider">Assigned Rider</label>
+      <select id="assignedRider">
+        <option value="Unassigned">Pumili ng Active Rider...</option>
+        <option value="Rider 1 - Carlo">Rider 1 - Carlo</option>
+        <option value="Rider 2 - Mark">Rider 2 - Mark</option>
+        <option value="Rider 3 - Jayson">Rider 3 - Jayson</option>
+      </select>
+    </div>
+    <div class="btn-row">
+      <button type="button" class="btn-primary" onclick="addOrder()">Save &amp; Queue Order</button>
+      <button type="button" class="btn-secondary" onclick="resetForm()">Clear Form</button>
     </div>
   </div>
 
-  <!-- Manual Order Entry Toggle -->
-  <button class="manual-toggle" onclick="toggleManualForm()">+ Manual Walk-in / Messenger Booking</button>
-
-  <div id="manualFormCard" class="card" style="display:none;">
-    <div class="form-group">
-      <label>Pangalan ng Customer</label>
-      <input type="text" id="mName" placeholder="Hal. Maria Santos" />
-    </div>
-    <div class="form-group">
-      <label>Contact Number</label>
-      <input type="text" id="mContact" placeholder="09XXXXXXXXX" />
-    </div>
-    <div class="form-group">
-      <label>Mga Ipabibili / Items</label>
-      <textarea id="mItems" rows="2" placeholder="Hal. Bigas 5kg, Mantika 1L"></textarea>
-    </div>
-    <div class="form-group">
-      <label>Saan Bibilhin</label>
-      <input type="text" id="mBuy" placeholder="Calapan Public Market" />
-    </div>
-    <div class="form-group">
-      <label>Saan Idedeliver</label>
-      <input type="text" id="mDeliver" placeholder="Brgy. Wawa, Calapan City" />
-    </div>
-    <div class="form-group">
-      <label>Delivery Fee (₱)</label>
-      <input type="number" id="mFee" value="60" />
-    </div>
-    <button class="btn btn-red" style="width:100%;" onclick="saveManualOrder()">Save &amp; Add to Approval Queue</button>
+  <div class="card">
+    <h2>Order Queue &amp; Rider Dispatch</h2>
+    <div id="orderList"></div>
   </div>
 
-  <!-- Filter Tabs -->
-  <div class="tabs">
-    <button id="tabPending" class="tab-btn active" onclick="switchTab('pending')">Pending (<span id="cntPending">0</span>)</button>
-    <button id="tabDispatched" class="tab-btn" onclick="switchTab('dispatched')">Dispatched (<span id="cntDispatched">0</span>)</button>
-    <button id="tabCompleted" class="tab-btn" onclick="switchTab('completed')">History (<span id="cntCompleted">0</span>)</button>
-  </div>
-
-  <!-- Orders Container -->
-  <div id="ordersContainer"></div>
-
-  <!-- Hidden 58mm Thermal Receipt Area -->
-  <div id="printReceiptArea" style="display:none;"></div>
-
-  <!-- Audio Alert -->
-  <audio id="alertSound" preload="auto">
-    <source src="https://actions.google.com/sounds/v1/alarms/beep_short.ogg" type="audio/ogg">
-  </audio>
+  <div id="receiptArea" style="display:none;"></div>
 
   <script>
-    // =========================================================================
-    // PASTE YOUR FIREBASE CONFIG HERE (Kapag ikokonekta na sa live database)
-    // =========================================================================
-    // const firebaseConfig = { ... };
+    const STORAGE_KEY = "uno_admin_orders_v1";
+    let orders = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
 
-    let bellOn = true;
-    let currentTab = 'pending';
-
-    let orders = JSON.parse(localStorage.getItem('uno_admin_orders')) || [
-      {
-        id: 'UNO-1001',
-        customerName: 'Juan Dela Cruz',
-        contact: '09171234567',
-        items: 'Chicken 1kg, Pork Liempo 1kg, Sibuyas 1/4kg',
-        buyLocation: 'Calapan Public Market',
-        deliverLocation: 'Brgy. Wawa, Calapan City',
-        deliveryFee: 60,
-        status: 'PENDING', // PENDING -> APPROVED -> ACCEPTED -> PICKED_UP -> DELIVERED / REJECTED
-        rider: ''
-      }
-    ];
-
-    window.onload = function() {
+    function saveOrders() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(orders));
       renderOrders();
-    };
-
-    function toggleBell() {
-      bellOn = !bellOn;
-      document.getElementById('bellBtn').textContent = bellOn ? '🔔 Bell: ON' : '🔕 Bell: OFF';
-      if (bellOn) playAlert();
     }
 
-    function playAlert() {
-      if (!bellOn) return;
-      const audio = document.getElementById('alertSound');
-      if (audio) audio.play().catch(() => {});
-    }
+    function addOrder() {
+      const custName = document.getElementById("custName").value.trim();
+      const custAddress = document.getElementById("custAddress").value.trim();
+      const orderDetails = document.getElementById("orderDetails").value.trim();
+      const deliveryFee = parseFloat(document.getElementById("deliveryFee").value) || 0;
+      const assignedRider = document.getElementById("assignedRider").value;
 
-    function toggleManualForm() {
-      const form = document.getElementById('manualFormCard');
-      form.style.display = form.style.display === 'none' ? 'block' : 'none';
-    }
-
-    function saveManualOrder() {
-      const name = document.getElementById('mName').value.trim();
-      const contact = document.getElementById('mContact').value.trim();
-      const items = document.getElementById('mItems').value.trim();
-      const buyLocation = document.getElementById('mBuy').value.trim() || 'Calapan City';
-      const deliverLocation = document.getElementById('mDeliver').value.trim();
-      const fee = Number(document.getElementById('mFee').value) || 60;
-
-      if (!name || !items || !deliverLocation) {
-        alert('Pakilagay ang Pangalan, Items, at Delivery Address.');
+      if (!custName || !custAddress || !orderDetails) {
+        alert("Pakilagay ang pangalan, address, at listahan ng order.");
         return;
       }
 
       const newOrder = {
-        id: 'UNO-' + Math.floor(1000 + Math.random() * 9000),
-        customerName: name,
-        contact: contact || 'N/A',
-        items,
-        buyLocation,
-        deliverLocation,
-        deliveryFee: fee,
-        status: 'PENDING',
-        rider: ''
+        id: "UNO-" + Date.now().toString().slice(-5),
+        custName,
+        custAddress,
+        orderDetails,
+        deliveryFee,
+        assignedRider,
+        status: "Pending Admin Approval",
+        createdAt: new Date().toLocaleString("en-PH")
       };
 
       orders.unshift(newOrder);
-      saveAndRender();
-      toggleManualForm();
-      document.getElementById('mName').value = '';
-      document.getElementById('mContact').value = '';
-      document.getElementById('mItems').value = '';
-      document.getElementById('mDeliver').value = '';
-      playAlert();
+      saveOrders();
+      alert("Na-save na ang order " + newOrder.id + ". I-click ang Approve & Dispatch kapag handa na.");
     }
 
-    function addSampleIncoming() {
-      const sample = {
-        id: 'UNO-' + Math.floor(1000 + Math.random() * 9000),
-        customerName: 'Customer #' + Math.floor(10 + Math.random() * 90),
-        contact: '0918' + Math.floor(1000000 + Math.random() * 8999999),
-        items: '1x Iced Coffee, 2x Sizzling Pork Sisig',
-        buyLocation: 'Tawiran, Calapan City',
-        deliverLocation: 'Brgy. Ibaba East, Calapan City',
-        deliveryFee: 50,
-        status: 'PENDING',
-        rider: ''
-      };
-      orders.unshift(sample);
-      saveAndRender();
-      playAlert();
+    function resetForm() {
+      document.getElementById("custName").value = "";
+      document.getElementById("custAddress").value = "";
+      document.getElementById("orderDetails").value = "";
+      document.getElementById("deliveryFee").value = "60";
+      document.getElementById("assignedRider").value = "Unassigned";
     }
 
-    function switchTab(tab) {
-      currentTab = tab;
-      document.getElementById('tabPending').classList.toggle('active', tab === 'pending');
-      document.getElementById('tabDispatched').classList.toggle('active', tab === 'dispatched');
-      document.getElementById('tabCompleted').classList.toggle('active', tab === 'completed');
-      renderOrders();
-    }
-
-    function approveOrder(orderId) {
-      const feeInput = document.getElementById('fee_' + orderId);
-      const updatedFee = feeInput ? Number(feeInput.value) : 60;
-
-      orders = orders.map(o => {
-        if (o.id === orderId) {
-          return { ...o, deliveryFee: updatedFee, status: 'APPROVED' };
-        }
-        return o;
-      });
-      saveAndRender();
-    }
-
-    function rejectOrder(orderId) {
-      if (!confirm('Sigurado ka bang i-cancel / reject ang booking na ito?')) return;
-      orders = orders.map(o => {
-        if (o.id === orderId) {
-          return { ...o, status: 'REJECTED' };
-        }
-        return o;
-      });
-      saveAndRender();
-    }
-
-    function markDeliveredAdmin(orderId) {
-      orders = orders.map(o => {
-        if (o.id === orderId) {
-          return { ...o, status: 'DELIVERED' };
-        }
-        return o;
-      });
-      saveAndRender();
-    }
-
-    function printReceipt(orderId) {
-      const order = orders.find(o => o.id === orderId);
+    function approveOrder(id) {
+      const order = orders.find(o => o.id === id);
       if (!order) return;
+      if (order.assignedRider === "Unassigned") {
+        alert("Pumili muna ng Rider bago i-dispatch.");
+        return;
+      }
+      order.status = "Dispatched to Rider";
+      saveOrders();
+    }
 
-      const receipt = document.getElementById('printReceiptArea');
-      receipt.style.display = 'block';
-      receipt.innerHTML = `
-        <div style="text-align:center; font-weight:bold;">
-          UNO PABILI &amp; DELIVERY<br/>
+    function deleteOrder(id) {
+      if (!confirm("Burahin ang order " + id + "?")) return;
+      orders = orders.filter(o => o.id !== id);
+      saveOrders();
+    }
+
+    function printReceipt(id) {
+      const o = orders.find(item => item.id === id);
+      if (!o) return;
+      const receiptEl = document.getElementById("receiptArea");
+      receiptEl.style.display = "block";
+      receiptEl.innerHTML = `
+        <div style="text-align:center; border-bottom:1px dashed #000; padding-bottom:6px; margin-bottom:6px;">
+          <strong>UNO PABILI &amp; DELIVERY</strong><br/>
           Calapan City, Oriental Mindoro<br/>
-          ----------------------------
+          <small>${o.createdAt}</small>
         </div>
         <div>
-          Order ID: ${order.id}<br/>
-          Customer: ${order.customerName}<br/>
-          Contact: ${order.contact}<br/>
-          Rider: ${order.rider || 'For Dispatch'}<br/>
-          ----------------------------<br/>
-          BUY AT: ${order.buyLocation}<br/>
-          DELIVER: ${order.deliverLocation}<br/>
-          ----------------------------<br/>
-          ITEMS:<br/>
-          ${order.items.replace(/\n/g, '<br/>')}<br/>
-          ----------------------------<br/>
-          <strong>DELIVERY FEE: PHP ${order.deliveryFee}</strong><br/>
-          ----------------------------
+          <strong>Order ID:</strong> ${o.id}<br/>
+          <strong>Customer:</strong> ${o.custName}<br/>
+          <strong>Address:</strong> ${o.custAddress}<br/>
+          <strong>Rider:</strong> ${o.assignedRider}<br/>
+          <strong>Status:</strong> ${o.status}<br/>
+          <hr style="border:none; border-top:1px dashed #000; margin:6px 0;" />
+          <strong>Items:</strong><br/>${o.orderDetails}<br/>
+          <hr style="border:none; border-top:1px dashed #000; margin:6px 0;" />
+          <strong>Delivery Fee:</strong> PHP ${o.deliveryFee.toFixed(2)}
         </div>
-        <div style="text-align:center; margin-top:6px;">
-          Salamat sa pagtangkilik!
+        <div style="text-align:center; margin-top:10px; font-size:10px;">
+          Salamat sa pagtangkilik sa UNO Pabili!
         </div>
       `;
       window.print();
-      receipt.style.display = 'none';
-    }
-
-    function saveAndRender() {
-      localStorage.setItem('uno_admin_orders', JSON.stringify(orders));
-      renderOrders();
+      receiptEl.style.display = "none";
     }
 
     function renderOrders() {
-      const pending = orders.filter(o => o.status === 'PENDING');
-      const dispatched = orders.filter(o => ['APPROVED', 'ACCEPTED', 'PICKED_UP'].includes(o.status));
-      const completed = orders.filter(o => ['DELIVERED', 'REJECTED'].includes(o.status));
+      const listEl = document.getElementById("orderList");
+      let pendingCount = 0;
+      let dispatchedCount = 0;
+      let totalFees = 0;
 
-      document.getElementById('cntPending').textContent = pending.length;
-      document.getElementById('cntDispatched').textContent = dispatched.length;
-      document.getElementById('cntCompleted').textContent = completed.length;
+      orders.forEach(o => {
+        if (o.status === "Dispatched to Rider") {
+          dispatchedCount++;
+          totalFees += o.deliveryFee;
+        } else {
+          pendingCount++;
+        }
+      });
 
-      document.getElementById('statPending').textContent = pending.length;
-      document.getElementById('statActive').textContent = dispatched.length;
+      document.getElementById("statPending").textContent = pendingCount;
+      document.getElementById("statDispatched").textContent = dispatchedCount;
+      document.getElementById("statFees").textContent = "₱" + totalFees.toFixed(2);
+      document.getElementById("statRemit").textContent = "₱" + (totalFees * 0.20).toFixed(2);
 
-      const deliveredFees = orders
-        .filter(o => o.status === 'DELIVERED')
-        .reduce((sum, o) => sum + (Number(o.deliveryFee) || 0), 0);
-      document.getElementById('statSales').textContent = '₱' + deliveredFees;
-
-      let listToShow = pending;
-      if (currentTab === 'dispatched') listToShow = dispatched;
-      if (currentTab === 'completed') listToShow = completed;
-
-      const container = document.getElementById('ordersContainer');
-      if (listToShow.length === 0) {
-        container.innerHTML = `<div class="card empty-state">Walang orders sa tab na ito.</div>`;
+      if (orders.length === 0) {
+        listEl.innerHTML = '<div class="empty-state">Wala pang naka-queue na order sa Admin Portal.</div>';
         return;
       }
 
-      container.innerHTML = listToShow.map(order => {
-        let badgeClass = 'badge-pending';
-        let badgeText = 'NEEDS APPROVAL';
-        let controlsHtml = '';
-
-        if (order.status === 'PENDING') {
-          badgeClass = 'badge-pending';
-          badgeText = 'WAITING APPROVAL';
-          controlsHtml = `
-            <div class="fee-row">
-              <label for="fee_${order.id}">Set Delivery Fee (₱):</label>
-              <input type="number" id="fee_${order.id}" value="${order.deliveryFee}" />
-            </div>
-            <div class="action-grid">
-              <button class="btn btn-green" onclick="approveOrder('${order.id}')">✓ Approve &amp; Dispatch</button>
-              <button class="btn btn-red" onclick="rejectOrder('${order.id}')">✕ Reject</button>
-            </div>
-          `;
-        } else if (['APPROVED', 'ACCEPTED', 'PICKED_UP'].includes(order.status)) {
-          badgeClass = order.status === 'APPROVED' ? 'badge-approved' : 'badge-active';
-          badgeText = order.status;
-          controlsHtml = `
-            <div class="detail-row"><strong>Assigned Rider:</strong> ${order.rider || 'Waiting for Rider...'}</div>
-            <div class="action-grid">
-              <button class="btn btn-outline" onclick="printReceipt('${order.id}')">🖨️ Print 58mm</button>
-              <button class="btn btn-green" onclick="markDeliveredAdmin('${order.id}')">✅ Complete</button>
-            </div>
-          `;
-        } else {
-          badgeClass = order.status === 'DELIVERED' ? 'badge-delivered' : 'badge-rejected';
-          badgeText = order.status;
-          controlsHtml = `
-            <div class="action-grid">
-              <button class="btn btn-outline btn-full" onclick="printReceipt('${order.id}')">🖨️ Reprint Receipt</button>
-            </div>
-          `;
-        }
-
-        return `
-          <div class="order-card">
-            <div class="order-header">
-              <span class="order-id">#${order.id} • Fee: ₱${order.deliveryFee}</span>
-              <span class="badge ${badgeClass}">${badgeText}</span>
-            </div>
-            <div class="detail-row"><strong>Customer:</strong> ${order.customerName} (${order.contact})</div>
-            <div class="detail-row"><strong>Saan Bibilhin:</strong> ${order.buyLocation}</div>
-            <div class="detail-row"><strong>Saan Idedeliver:</strong> ${order.deliverLocation}</div>
-            <div class="items-box"><strong>Items:</strong>\n${order.items}</div>
-            ${controlsHtml}
+      listEl.innerHTML = orders.map(o => `
+        <div class="order-item">
+          <div class="order-top">
+            <span class="order-id">${o.id}</span>
+            <span class="status-pill ${o.status === "Dispatched to Rider" ? "status-dispatched" : ""}">
+              ${o.status}
+            </span>
           </div>
-        `;
-      }).join('');
+          <div class="order-meta">
+            <strong>Customer:</strong> ${o.custName}<br/>
+            <strong>Address:</strong> ${o.custAddress}<br/>
+            <strong>Items:</strong> ${o.orderDetails}<br/>
+            <strong>Rider:</strong> ${o.assignedRider} | <strong>Fee:</strong> ₱${o.deliveryFee.toFixed(2)}
+          </div>
+          <div class="order-actions">
+            ${o.status !== "Dispatched to Rider" ? `<button type="button" class="btn-approve" onclick="approveOrder('${o.id}')">Approve &amp; Dispatch</button>` : ""}
+            <button type="button" class="btn-print" onclick="printReceipt('${o.id}')">Print Receipt</button>
+            <button type="button" class="btn-delete" onclick="deleteOrder('${o.id}')">Delete</button>
+          </div>
+        </div>
+      `).join("");
     }
+
+    renderOrders();
   </script>
 </body>
 </html>
