@@ -1,7 +1,7 @@
 {
-  "name": "UNO Pabili Rider",
-  "short_name": "UNO Rider",
-  "description": "UNO Pabili & Delivery Services - Rider Portal",
+  "name": "UNO Pabili Admin",
+  "short_name": "UNO Admin",
+  "description": "UNO Pabili & Delivery Services - Admin Portal",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
