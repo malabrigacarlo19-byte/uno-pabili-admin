@@ -2,8 +2,8 @@
 <html lang="tl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#b71c1c" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#b91c1c" />
   <title>UNO Pabili - Admin Portal</title>
   <link rel="manifest" href="/manifest.json" />
   <style>
@@ -17,8 +17,7 @@
     body {
       background-color: #f3f4f6;
       color: #1f2937;
-      padding: 12px;
-      padding-bottom: 48px;
+      padding: calc(12px + env(safe-area-inset-top)) 12px calc(56px + env(safe-area-inset-bottom));
     }
 
     header {
@@ -41,7 +40,7 @@
 
     header p {
       font-size: 0.8rem;
-      opacity: 0.9;
+      opacity: 0.92;
       margin-top: 2px;
     }
 
@@ -50,8 +49,9 @@
       color: #b91c1c;
       font-size: 0.72rem;
       font-weight: 800;
-      padding: 4px 10px;
+      padding: 5px 10px;
       border-radius: 999px;
+      white-space: nowrap;
     }
 
     .stats-grid {
@@ -76,7 +76,7 @@
     }
 
     .stat-card strong {
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       color: #111827;
       margin-top: 4px;
       display: block;
@@ -90,12 +90,27 @@
       box-shadow: 0 1px 5px rgba(0, 0, 0, 0.06);
     }
 
-    .card h2 {
-      font-size: 1rem;
-      color: #b91c1c;
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       margin-bottom: 10px;
       border-bottom: 1px solid #fee2e2;
       padding-bottom: 6px;
+    }
+
+    .card-header h2 {
+      font-size: 1rem;
+      color: #b91c1c;
+      margin: 0;
+      border: none;
+      padding: 0;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
     }
 
     .form-group {
@@ -117,6 +132,7 @@
       border-radius: 8px;
       font-size: 0.9rem;
       background: #ffffff;
+      color: #111827;
     }
 
     input:focus, select:focus, textarea:focus {
@@ -134,9 +150,13 @@
       border: none;
       border-radius: 8px;
       padding: 10px 14px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 700;
       cursor: pointer;
+    }
+
+    button:active {
+      transform: scale(0.98);
     }
 
     .btn-primary {
@@ -151,25 +171,51 @@
       flex: 1;
     }
 
+    .btn-sm {
+      padding: 7px 10px;
+      font-size: 0.78rem;
+    }
+
     .btn-approve {
       background: #15803d;
       color: #ffffff;
-      padding: 7px 10px;
-      font-size: 0.78rem;
+    }
+
+    .btn-complete {
+      background: #1d4ed8;
+      color: #ffffff;
     }
 
     .btn-print {
       background: #1f2937;
       color: #ffffff;
-      padding: 7px 10px;
-      font-size: 0.78rem;
     }
 
     .btn-delete {
       background: #fee2e2;
       color: #b91c1c;
-      padding: 7px 10px;
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      margin-bottom: 12px;
+      padding-bottom: 2px;
+    }
+
+    .tab-btn {
+      background: #f3f4f6;
+      color: #4b5563;
+      padding: 6px 12px;
+      border-radius: 999px;
       font-size: 0.78rem;
+      white-space: nowrap;
+    }
+
+    .tab-btn.active {
+      background: #b91c1c;
+      color: #ffffff;
     }
 
     .order-item {
@@ -186,6 +232,7 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 6px;
+      gap: 8px;
     }
 
     .order-id {
@@ -208,10 +255,22 @@
       color: #166534;
     }
 
+    .status-completed {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
     .order-meta {
       font-size: 0.84rem;
-      line-height: 1.45;
+      line-height: 1.5;
       color: #374151;
+      margin-bottom: 8px;
+    }
+
+    .inline-rider-select {
+      padding: 6px 8px;
+      font-size: 0.82rem;
+      margin-top: 4px;
       margin-bottom: 8px;
     }
 
@@ -219,6 +278,34 @@
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
+    }
+
+    .rider-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .rider-chip {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .rider-chip button {
+      background: none;
+      color: #b91c1c;
+      padding: 0 2px;
+      font-size: 0.85rem;
+      line-height: 1;
     }
 
     .empty-state {
@@ -252,7 +339,7 @@
   <header>
     <div>
       <h1>UNO PABILI ADMIN</h1>
-      <p>Dispatch &amp; Operations Control Center</p>
+      <p>Calapan City Dispatch &amp; Remittance</p>
     </div>
     <span class="badge-live">ADMIN LIVE</span>
   </header>
@@ -263,7 +350,7 @@
       <strong id="statPending">0</strong>
     </div>
     <div class="stat-card">
-      <span>Dispatched Orders</span>
+      <span>Active / Completed</span>
       <strong id="statDispatched">0</strong>
     </div>
     <div class="stat-card">
@@ -271,37 +358,40 @@
       <strong id="statFees">₱0.00</strong>
     </div>
     <div class="stat-card">
-      <span>Admin Commission (20%)</span>
+      <span>Admin Remit (20%)</span>
       <strong id="statRemit">₱0.00</strong>
     </div>
   </div>
 
   <div class="card">
-    <h2>+ Bagong Dispatch Order (Admin Approval)</h2>
+    <div class="card-header">
+      <h2>+ Bagong Dispatch Order (Admin Approval)</h2>
+    </div>
     <div class="form-group">
       <label for="custName">Pangalan ng Customer</label>
-      <input type="text" id="custName" placeholder="Hal. Juan Dela Cruz" />
+      <input type="text" id="custName" placeholder="Hal. Juan Dela Cruz" oninput="saveDraft()" />
     </div>
     <div class="form-group">
       <label for="custAddress">Pickup / Delivery Address</label>
-      <input type="text" id="custAddress" placeholder="Hal. Brgy. Wawa, Calapan City" />
+      <input type="text" id="custAddress" placeholder="Hal. Brgy. Wawa, Calapan City" oninput="saveDraft()" />
     </div>
     <div class="form-group">
       <label for="orderDetails">Listahan ng Pabili / Items</label>
-      <textarea id="orderDetails" rows="2" placeholder="Hal. 1x Sizzling Sisig, 2x Rice, 1x Coke 1.5L"></textarea>
+      <textarea id="orderDetails" rows="2" placeholder="Hal. 1x Sizzling Sisig, 2x Rice, 1x Coke 1.5L" oninput="saveDraft()"></textarea>
     </div>
-    <div class="form-group">
-      <label for="deliveryFee">Delivery Fee (₱)</label>
-      <input type="number" id="deliveryFee" placeholder="60" value="60" />
+    <div class="form-grid-2">
+      <div class="form-group">
+        <label for="itemEst">Item Estimate (₱)</label>
+        <input type="number" id="itemEst" placeholder="0" value="0" oninput="saveDraft()" />
+      </div>
+      <div class="form-group">
+        <label for="deliveryFee">Delivery Fee (₱)</label>
+        <input type="number" id="deliveryFee" placeholder="60" value="60" oninput="saveDraft()" />
+      </div>
     </div>
     <div class="form-group">
       <label for="assignedRider">Assigned Rider</label>
-      <select id="assignedRider">
-        <option value="Unassigned">Pumili ng Active Rider...</option>
-        <option value="Rider 1 - Carlo">Rider 1 - Carlo</option>
-        <option value="Rider 2 - Mark">Rider 2 - Mark</option>
-        <option value="Rider 3 - Jayson">Rider 3 - Jayson</option>
-      </select>
+      <select id="assignedRider" onchange="saveDraft()"></select>
     </div>
     <div class="btn-row">
       <button type="button" class="btn-primary" onclick="addOrder()">Save &amp; Queue Order</button>
@@ -310,15 +400,105 @@
   </div>
 
   <div class="card">
-    <h2>Order Queue &amp; Rider Dispatch</h2>
+    <div class="card-header">
+      <h2>Order Queue &amp; Rider Dispatch</h2>
+      <button type="button" class="btn-secondary btn-sm" onclick="exportBackup()">Backup</button>
+    </div>
+
+    <div class="filter-tabs">
+      <button type="button" class="tab-btn active" onclick="setFilter('ALL', this)">All</button>
+      <button type="button" class="tab-btn" onclick="setFilter('Pending Admin Approval', this)">Pending</button>
+      <button type="button" class="tab-btn" onclick="setFilter('Dispatched to Rider', this)">Dispatched</button>
+      <button type="button" class="tab-btn" onclick="setFilter('Completed', this)">Completed</button>
+    </div>
+
     <div id="orderList"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <h2>Active Riders</h2>
+    </div>
+    <div class="btn-row" style="margin-top:0;">
+      <input type="text" id="newRiderName" placeholder="Pangalan ng Rider (Hal. Rider 4 - Leo)" />
+      <button type="button" class="btn-primary" style="flex:0 0 auto;" onclick="addRider()">+ Add</button>
+    </div>
+    <div class="rider-chips" id="riderList"></div>
   </div>
 
   <div id="receiptArea" style="display:none;"></div>
 
   <script>
     const STORAGE_KEY = "uno_admin_orders_v1";
+    const RIDERS_KEY = "uno_admin_riders_v1";
+    const DRAFT_KEY = "uno_admin_draft_v1";
+
     let orders = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    let riders = JSON.parse(localStorage.getItem(RIDERS_KEY) || '["Rider 1 - Carlo", "Rider 2 - Mark", "Rider 3 - Jayson"]');
+    let currentFilter = "ALL";
+
+    function saveDraft() {
+      const draft = {
+        custName: document.getElementById("custName").value,
+        custAddress: document.getElementById("custAddress").value,
+        orderDetails: document.getElementById("orderDetails").value,
+        itemEst: document.getElementById("itemEst").value,
+        deliveryFee: document.getElementById("deliveryFee").value,
+        assignedRider: document.getElementById("assignedRider").value
+      };
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+    }
+
+    function loadDraft() {
+      const raw = localStorage.getItem(DRAFT_KEY);
+      if (!raw) return;
+      try {
+        const d = JSON.parse(raw);
+        if (d.custName) document.getElementById("custName").value = d.custName;
+        if (d.custAddress) document.getElementById("custAddress").value = d.custAddress;
+        if (d.orderDetails) document.getElementById("orderDetails").value = d.orderDetails;
+        if (d.itemEst !== undefined) document.getElementById("itemEst").value = d.itemEst;
+        if (d.deliveryFee !== undefined) document.getElementById("deliveryFee").value = d.deliveryFee;
+        if (d.assignedRider) document.getElementById("assignedRider").value = d.assignedRider;
+      } catch (e) {}
+    }
+
+    function renderRiders() {
+      const select = document.getElementById("assignedRider");
+      const currentVal = select.value;
+      select.innerHTML = `<option value="Unassigned">Pumili ng Active Rider...</option>` +
+        riders.map(r => `<option value="${r}">${r}</option>`).join("");
+      if (riders.includes(currentVal)) select.value = currentVal;
+
+      const list = document.getElementById("riderList");
+      list.innerHTML = riders.map((r, idx) => `
+        <span class="rider-chip">
+          ${r}
+          <button type="button" onclick="removeRider(${idx})" title="Alisin">&times;</button>
+        </span>
+      `).join("");
+    }
+
+    function addRider() {
+      const input = document.getElementById("newRiderName");
+      const name = input.value.trim();
+      if (!name) return;
+      if (!riders.includes(name)) {
+        riders.push(name);
+        localStorage.setItem(RIDERS_KEY, JSON.stringify(riders));
+        renderRiders();
+        renderOrders();
+      }
+      input.value = "";
+    }
+
+    function removeRider(idx) {
+      if (!confirm("Alisin si " + riders[idx] + " sa listahan?")) return;
+      riders.splice(idx, 1);
+      localStorage.setItem(RIDERS_KEY, JSON.stringify(riders));
+      renderRiders();
+      renderOrders();
+    }
 
     function saveOrders() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(orders));
@@ -329,6 +509,7 @@
       const custName = document.getElementById("custName").value.trim();
       const custAddress = document.getElementById("custAddress").value.trim();
       const orderDetails = document.getElementById("orderDetails").value.trim();
+      const itemEst = parseFloat(document.getElementById("itemEst").value) || 0;
       const deliveryFee = parseFloat(document.getElementById("deliveryFee").value) || 0;
       const assignedRider = document.getElementById("assignedRider").value;
 
@@ -342,6 +523,7 @@
         custName,
         custAddress,
         orderDetails,
+        itemEst,
         deliveryFee,
         assignedRider,
         status: "Pending Admin Approval",
@@ -357,8 +539,17 @@
       document.getElementById("custName").value = "";
       document.getElementById("custAddress").value = "";
       document.getElementById("orderDetails").value = "";
+      document.getElementById("itemEst").value = "0";
       document.getElementById("deliveryFee").value = "60";
       document.getElementById("assignedRider").value = "Unassigned";
+      localStorage.removeItem(DRAFT_KEY);
+    }
+
+    function updateOrderRider(id, riderName) {
+      const order = orders.find(o => o.id === id);
+      if (!order) return;
+      order.assignedRider = riderName;
+      saveOrders();
     }
 
     function approveOrder(id) {
@@ -372,15 +563,41 @@
       saveOrders();
     }
 
+    function completeOrder(id) {
+      const order = orders.find(o => o.id === id);
+      if (!order) return;
+      order.status = "Completed";
+      saveOrders();
+    }
+
     function deleteOrder(id) {
       if (!confirm("Burahin ang order " + id + "?")) return;
       orders = orders.filter(o => o.id !== id);
       saveOrders();
     }
 
+    function setFilter(status, btn) {
+      currentFilter = status;
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderOrders();
+    }
+
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify({ orders, riders }, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "uno-pabili-admin-backup-" + new Date().toISOString().slice(0, 10) + ".json";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
     function printReceipt(id) {
       const o = orders.find(item => item.id === id);
       if (!o) return;
+      const itemEst = o.itemEst || 0;
+      const totalCollect = itemEst + o.deliveryFee;
       const receiptEl = document.getElementById("receiptArea");
       receiptEl.style.display = "block";
       receiptEl.innerHTML = `
@@ -398,7 +615,9 @@
           <hr style="border:none; border-top:1px dashed #000; margin:6px 0;" />
           <strong>Items:</strong><br/>${o.orderDetails}<br/>
           <hr style="border:none; border-top:1px dashed #000; margin:6px 0;" />
-          <strong>Delivery Fee:</strong> PHP ${o.deliveryFee.toFixed(2)}
+          <strong>Item Est.:</strong> PHP ${itemEst.toFixed(2)}<br/>
+          <strong>Delivery Fee:</strong> PHP ${o.deliveryFee.toFixed(2)}<br/>
+          <strong>TOTAL COLLECT:</strong> PHP ${totalCollect.toFixed(2)}
         </div>
         <div style="text-align:center; margin-top:10px; font-size:10px;">
           Salamat sa pagtangkilik sa UNO Pabili!
@@ -411,12 +630,12 @@
     function renderOrders() {
       const listEl = document.getElementById("orderList");
       let pendingCount = 0;
-      let dispatchedCount = 0;
+      let activeOrDoneCount = 0;
       let totalFees = 0;
 
       orders.forEach(o => {
-        if (o.status === "Dispatched to Rider") {
-          dispatchedCount++;
+        if (o.status === "Dispatched to Rider" || o.status === "Completed") {
+          activeOrDoneCount++;
           totalFees += o.deliveryFee;
         } else {
           pendingCount++;
@@ -424,38 +643,55 @@
       });
 
       document.getElementById("statPending").textContent = pendingCount;
-      document.getElementById("statDispatched").textContent = dispatchedCount;
+      document.getElementById("statDispatched").textContent = activeOrDoneCount;
       document.getElementById("statFees").textContent = "₱" + totalFees.toFixed(2);
       document.getElementById("statRemit").textContent = "₱" + (totalFees * 0.20).toFixed(2);
 
-      if (orders.length === 0) {
-        listEl.innerHTML = '<div class="empty-state">Wala pang naka-queue na order sa Admin Portal.</div>';
+      const visibleOrders = currentFilter === "ALL"
+        ? orders
+        : orders.filter(o => o.status === currentFilter);
+
+      if (visibleOrders.length === 0) {
+        listEl.innerHTML = '<div class="empty-state">Walang order sa kategoryang ito.</div>';
         return;
       }
 
-      listEl.innerHTML = orders.map(o => `
-        <div class="order-item">
-          <div class="order-top">
-            <span class="order-id">${o.id}</span>
-            <span class="status-pill ${o.status === "Dispatched to Rider" ? "status-dispatched" : ""}">
-              ${o.status}
-            </span>
+      listEl.innerHTML = visibleOrders.map(o => {
+        const badgeClass = o.status === "Completed"
+          ? "status-completed"
+          : (o.status === "Dispatched to Rider" ? "status-dispatched" : "");
+        const riderOptions = [`<option value="Unassigned" ${o.assignedRider === "Unassigned" ? "selected" : ""}>Pumili ng Rider...</option>`]
+          .concat(riders.map(r => `<option value="${r}" ${o.assignedRider === r ? "selected" : ""}>${r}</option>`))
+          .join("");
+
+        return `
+          <div class="order-item">
+            <div class="order-top">
+              <span class="order-id">${o.id}</span>
+              <span class="status-pill ${badgeClass}">${o.status}</span>
+            </div>
+            <div class="order-meta">
+              <strong>Customer:</strong> ${o.custName}<br/>
+              <strong>Address:</strong> ${o.custAddress}<br/>
+              <strong>Items:</strong> ${o.orderDetails}<br/>
+              <strong>Est. Items:</strong> ₱${(o.itemEst || 0).toFixed(2)} | <strong>Fee:</strong> ₱${o.deliveryFee.toFixed(2)}
+            </div>
+            <select class="inline-rider-select" onchange="updateOrderRider('${o.id}', this.value)">
+              ${riderOptions}
+            </select>
+            <div class="order-actions">
+              ${o.status === "Pending Admin Approval" ? `<button type="button" class="btn-approve btn-sm" onclick="approveOrder('${o.id}')">Approve &amp; Dispatch</button>` : ""}
+              ${o.status === "Dispatched to Rider" ? `<button type="button" class="btn-complete btn-sm" onclick="completeOrder('${o.id}')">Mark Delivered</button>` : ""}
+              <button type="button" class="btn-print btn-sm" onclick="printReceipt('${o.id}')">Print Receipt</button>
+              <button type="button" class="btn-delete btn-sm" onclick="deleteOrder('${o.id}')">Delete</button>
+            </div>
           </div>
-          <div class="order-meta">
-            <strong>Customer:</strong> ${o.custName}<br/>
-            <strong>Address:</strong> ${o.custAddress}<br/>
-            <strong>Items:</strong> ${o.orderDetails}<br/>
-            <strong>Rider:</strong> ${o.assignedRider} | <strong>Fee:</strong> ₱${o.deliveryFee.toFixed(2)}
-          </div>
-          <div class="order-actions">
-            ${o.status !== "Dispatched to Rider" ? `<button type="button" class="btn-approve" onclick="approveOrder('${o.id}')">Approve &amp; Dispatch</button>` : ""}
-            <button type="button" class="btn-print" onclick="printReceipt('${o.id}')">Print Receipt</button>
-            <button type="button" class="btn-delete" onclick="deleteOrder('${o.id}')">Delete</button>
-          </div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
     }
 
+    renderRiders();
+    loadDraft();
     renderOrders();
   </script>
 </body>
