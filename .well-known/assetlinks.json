@@ -5,9 +5,9 @@
     ],
     "target": {
       "namespace": "android_app",
-      "package_name": "com.malabriga.unopabilirider",
+      "package_name": "com.malabriga.unopabiliadmin",
       "sha256_cert_fingerprints": [
-        "44:23:B5:A0:53:3C:8F:C6:7C:F6:8C:B3:21:92:E1:55:D8:62:C6:86:C7:D7:51:56:97:32:A3:F3:24:75:7E:69"
+        "31:C8:1E:1A:FE:FA:61:25:CA:83:7E:5C:88:DE:41:37:C9:B1:64:73:D3:2F:FE:DD:95:32:E5:A7:A7:17:0D:E3"
       ]
     }
   }
